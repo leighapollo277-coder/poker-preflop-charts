@@ -7,16 +7,11 @@ const state = {
   filteredCharts: [],
   activeChartId: null,
   selectedHand: null,
+  displayMode: "simplified",
 };
 
 const els = {
   headerStats: document.getElementById("header-stats"),
-  searchInput: document.getElementById("search-input"),
-  filterFormat: document.getElementById("filter-format"),
-  filterStack: document.getElementById("filter-stack"),
-  filterSpot: document.getElementById("filter-spot"),
-  filterPosition: document.getElementById("filter-position"),
-  clearFilters: document.getElementById("clear-filters"),
   chartCount: document.getElementById("chart-count"),
   chartList: document.getElementById("chart-list"),
   emptyState: document.getElementById("empty-state"),
@@ -24,6 +19,7 @@ const els = {
   chartTitle: document.getElementById("chart-title"),
   sampleBadge: document.getElementById("sample-badge"),
   chartBadges: document.getElementById("chart-badges"),
+  modeButtons: document.querySelectorAll(".mode-btn"),
   viewPhotoBtn: document.getElementById("view-photo-btn"),
   handMatrix: document.getElementById("hand-matrix"),
   actionLegend: document.getElementById("action-legend"),
@@ -87,57 +83,19 @@ function buildCellGradient(freqs) {
   return `linear-gradient(to right, ${stops.join(", ")})`;
 }
 
-function populateSelect(selectEl, values) {
-  const current = selectEl.value;
-  selectEl.innerHTML = '<option value="">All</option>';
-  for (const val of values) {
-    const opt = document.createElement("option");
-    opt.value = val;
-    opt.textContent = val;
-    selectEl.appendChild(opt);
-  }
-  selectEl.value = values.includes(current) ? current : "";
-}
+function getDominantAction(freqs) {
+  const priority = ["fourbet", "threebet", "raise", "call", "fold"];
+  let bestAction = "fold";
+  let bestPct = -1;
 
-function populateFilterOptions() {
-  const unique = (getter) =>
-    [...new Set(state.charts.map(getter).filter(Boolean))].sort();
-
-  populateSelect(els.filterFormat, unique((c) => c.format));
-  populateSelect(els.filterStack, unique((c) => c.stack));
-  populateSelect(els.filterSpot, unique((c) => c.spot));
-  populateSelect(els.filterPosition, unique((c) => c.heroPosition));
-}
-
-function applyFilters() {
-  const query = els.searchInput.value.trim().toLowerCase();
-  const format = els.filterFormat.value;
-  const stack = els.filterStack.value;
-  const spot = els.filterSpot.value;
-  const pos = els.filterPosition.value;
-
-  state.filteredCharts = state.charts.filter((c) => {
-    if (format && c.format !== format) return false;
-    if (stack && c.stack !== stack) return false;
-    if (spot && c.spot !== spot) return false;
-    if (pos && c.heroPosition !== pos) return false;
-    if (query) {
-      const haystack = [c.title, c.format, c.stack, c.spot, c.heroPosition, c.villainPosition, c.notes]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(query)) return false;
+  for (const key of priority) {
+    const pct = freqs[key] || 0;
+    if (pct > bestPct) {
+      bestPct = pct;
+      bestAction = key;
     }
-    return true;
-  });
-
-  if (!state.filteredCharts.some((c) => c.id === state.activeChartId)) {
-    state.activeChartId = state.filteredCharts[0]?.id || null;
-    state.selectedHand = null;
   }
-
-  renderChartList();
-  renderActiveChart();
+  return bestAction;
 }
 
 function renderChartList() {
@@ -273,9 +231,20 @@ function renderActiveChart() {
       const cell = document.createElement("button");
       cell.type = "button";
       cell.className = "hand-cell";
-      if ((freqs.fold || 0) === 100) {
-        cell.classList.add("pure-fold");
+
+      if (state.displayMode === "simplified") {
+        const dominant = getDominantAction(freqs);
+        if (dominant === "fold") {
+          cell.classList.add("pure-fold");
+        }
+        cell.style.background = state.actions[dominant]?.color || "#1e293b";
+      } else {
+        if ((freqs.fold || 0) === 100) {
+          cell.classList.add("pure-fold");
+        }
+        cell.style.background = buildCellGradient(freqs);
       }
+
       if (state.selectedHand === info.hand) {
         cell.classList.add("selected");
         selectedInfo = info;
@@ -283,7 +252,6 @@ function renderActiveChart() {
       }
 
       cell.textContent = info.hand;
-      cell.style.background = buildCellGradient(freqs);
       cell.setAttribute("aria-label", `${info.hand}`);
 
       cell.addEventListener("mouseenter", () => {
@@ -355,8 +323,10 @@ async function init() {
     const data = await res.json();
     state.actions = data.actions || {};
     state.charts = data.charts || [];
-    populateFilterOptions();
-    applyFilters();
+    state.filteredCharts = state.charts;
+    state.activeChartId = state.filteredCharts[0]?.id || null;
+    renderChartList();
+    renderActiveChart();
   } catch (err) {
     els.emptyState.classList.remove("hidden");
     els.emptyState.innerHTML = `
@@ -367,17 +337,14 @@ async function init() {
   }
 }
 
-[els.searchInput, els.filterFormat, els.filterStack, els.filterSpot, els.filterPosition].forEach(
-  (el) => el.addEventListener("input", applyFilters)
-);
-
-els.clearFilters.addEventListener("click", () => {
-  els.searchInput.value = "";
-  els.filterFormat.value = "";
-  els.filterStack.value = "";
-  els.filterSpot.value = "";
-  els.filterPosition.value = "";
-  applyFilters();
+els.modeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.mode;
+    if (!mode || mode === state.displayMode) return;
+    state.displayMode = mode;
+    els.modeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+    renderActiveChart();
+  });
 });
 
 els.modalBackdrop.addEventListener("click", closePhotoModal);

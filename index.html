@@ -20,37 +20,6 @@
 
   <div class="app-layout">
     <aside class="sidebar">
-      <div class="filter-panel">
-        <div class="filter-group">
-          <label for="search-input">Search Charts</label>
-          <input id="search-input" type="search" placeholder="Title, position, notes..." />
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-group">
-            <label for="filter-format">Format</label>
-            <select id="filter-format"><option value="">All</option></select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-stack">Stack</label>
-            <select id="filter-stack"><option value="">All</option></select>
-          </div>
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-group">
-            <label for="filter-spot">Spot</label>
-            <select id="filter-spot"><option value="">All</option></select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-position">Hero Pos</label>
-            <select id="filter-position"><option value="">All</option></select>
-          </div>
-        </div>
-
-        <button id="clear-filters" class="btn-secondary" type="button">Reset Filters</button>
-      </div>
-
       <div class="chart-list-header">
         <span>Charts</span>
         <span id="chart-count" class="badge">0</span>
@@ -73,9 +42,15 @@
             </div>
             <div id="chart-badges" class="chart-badges"></div>
           </div>
-          <button id="view-photo-btn" class="btn-primary hidden" type="button">
-            View Original Photo
-          </button>
+          <div class="chart-actions">
+            <div class="mode-toggle" role="group" aria-label="Display mode">
+              <button type="button" class="mode-btn active" data-mode="simplified">Simplified</button>
+              <button type="button" class="mode-btn" data-mode="mixed">GTO Mixed</button>
+            </div>
+            <button id="view-photo-btn" class="btn-primary hidden" type="button">
+              View Original Photo
+            </button>
+          </div>
         </div>
 
         <div class="matrix-and-details">
