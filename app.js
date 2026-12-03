@@ -13,7 +13,7 @@ const state = {
 const els = {
   headerStats: document.getElementById("header-stats"),
   chartCount: document.getElementById("chart-count"),
-  chartSelect: document.getElementById("chart-select"),
+  chartStrip: document.getElementById("chart-strip"),
   emptyState: document.getElementById("empty-state"),
   chartView: document.getElementById("chart-view"),
   chartTitle: document.getElementById("chart-title"),
@@ -101,31 +101,31 @@ function getDominantAction(freqs) {
 function renderChartSelector() {
   els.chartCount.textContent = String(state.filteredCharts.length);
   els.headerStats.textContent = `${state.charts.length} chart${state.charts.length === 1 ? "" : "s"} loaded`;
-  if (!els.chartSelect) return;
-  els.chartSelect.innerHTML = "";
+  if (!els.chartStrip) return;
+  els.chartStrip.innerHTML = "";
 
-  const groups = new Map();
   for (const chart of state.filteredCharts) {
-    const groupName = chart.spot || "Other";
-    if (!groups.has(groupName)) {
-      groups.set(groupName, []);
-    }
-    groups.get(groupName).push(chart);
-  }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chart-pill${chart.id === state.activeChartId ? " active" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(chart.id === state.activeChartId));
+    btn.textContent = chart.title.replace(/\s*\([^)]*\)/, "");
+    btn.title = chart.title;
 
-  for (const [groupName, charts] of groups) {
-    const optgroup = document.createElement("optgroup");
-    optgroup.label = groupName;
-    for (const chart of charts) {
-      const opt = document.createElement("option");
-      opt.value = chart.id;
-      opt.textContent = chart.title;
-      optgroup.appendChild(opt);
-    }
-    els.chartSelect.appendChild(optgroup);
-  }
+    btn.addEventListener("click", () => {
+      state.activeChartId = chart.id;
+      state.selectedHand = null;
+      renderChartSelector();
+      renderActiveChart();
+      const activeBtn = els.chartStrip.querySelector(".chart-pill.active");
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
 
-  els.chartSelect.value = state.activeChartId || "";
+    els.chartStrip.appendChild(btn);
+  }
 }
 
 function renderHandInspector(info, freqs) {
@@ -332,14 +332,6 @@ async function init() {
     `;
     console.error("Failed to load charts.json:", err);
   }
-}
-
-if (els.chartSelect) {
-  els.chartSelect.addEventListener("change", () => {
-    state.activeChartId = els.chartSelect.value || null;
-    state.selectedHand = null;
-    renderActiveChart();
-  });
 }
 
 els.modeButtons.forEach((btn) => {
