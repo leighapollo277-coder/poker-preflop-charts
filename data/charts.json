@@ -2234,6 +2234,254 @@
           "call": 100
         }
       }
+    },
+    {
+      "id": "cash-100bb-bb-vs-utg-rfi",
+      "title": "BB vs UTG RFI (2.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "vs RFI",
+      "heroPosition": "BB",
+      "villainPosition": "UTG",
+      "sourceImage": "charts/raw/Cash_100bb_BB_vs_UTG_RFI_2.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 BB facing UTG Raise 2.5bb. GTO totals: 3-Bet 5.1%, Call 17.5%, Fold 77.4%.",
+      "hands": {
+        "AA": {
+          "threebet": 100
+        },
+        "AKs": {
+          "threebet": 100
+        },
+        "AQs": {
+          "call": 100
+        },
+        "AJs": {
+          "call": 100
+        },
+        "ATs": {
+          "call": 100
+        },
+        "A9s": {
+          "call": 100
+        },
+        "A8s": {
+          "call": 100
+        },
+        "A7s": {
+          "threebet": 17,
+          "call": 83
+        },
+        "A6s": {
+          "threebet": 63,
+          "call": 37
+        },
+        "A5s": {
+          "threebet": 3,
+          "call": 97
+        },
+        "A4s": {
+          "threebet": 63,
+          "call": 37
+        },
+        "A3s": {
+          "threebet": 55,
+          "call": 45
+        },
+        "A2s": {
+          "threebet": 70,
+          "call": 30
+        },
+        "AKo": {
+          "threebet": 77,
+          "call": 23
+        },
+        "KK": {
+          "threebet": 100
+        },
+        "KQs": {
+          "call": 100
+        },
+        "KJs": {
+          "call": 100
+        },
+        "KTs": {
+          "call": 100
+        },
+        "K9s": {
+          "threebet": 17,
+          "call": 83
+        },
+        "K8s": {
+          "threebet": 35,
+          "call": 65
+        },
+        "K7s": {
+          "threebet": 47,
+          "call": 53
+        },
+        "K6s": {
+          "threebet": 80,
+          "call": 20
+        },
+        "K5s": {
+          "threebet": 68,
+          "call": 3,
+          "fold": 29
+        },
+        "K4s": {
+          "threebet": 17,
+          "fold": 83
+        },
+        "K3s": {
+          "threebet": 10,
+          "fold": 90
+        },
+        "K2s": {
+          "threebet": 37,
+          "call": 3,
+          "fold": 60
+        },
+        "AQo": {
+          "call": 100
+        },
+        "KQo": {
+          "threebet": 23,
+          "call": 77
+        },
+        "QQ": {
+          "threebet": 20,
+          "call": 80
+        },
+        "QJs": {
+          "threebet": 16,
+          "call": 84
+        },
+        "QTs": {
+          "call": 100
+        },
+        "Q9s": {
+          "threebet": 47,
+          "call": 53
+        },
+        "Q8s": {
+          "threebet": 16,
+          "fold": 84
+        },
+        "AJo": {
+          "threebet": 3,
+          "call": 97
+        },
+        "KJo": {
+          "call": 58,
+          "fold": 42
+        },
+        "QJo": {
+          "call": 13,
+          "fold": 87
+        },
+        "JJ": {
+          "call": 100
+        },
+        "JTs": {
+          "call": 100
+        },
+        "J9s": {
+          "call": 100
+        },
+        "ATo": {
+          "threebet": 23,
+          "call": 60,
+          "fold": 17
+        },
+        "TT": {
+          "call": 100
+        },
+        "T9s": {
+          "call": 100
+        },
+        "T8s": {
+          "call": 100
+        },
+        "T7s": {
+          "call": 7,
+          "fold": 93
+        },
+        "99": {
+          "call": 100
+        },
+        "98s": {
+          "call": 100
+        },
+        "97s": {
+          "call": 100
+        },
+        "88": {
+          "call": 100
+        },
+        "87s": {
+          "threebet": 17,
+          "call": 83
+        },
+        "86s": {
+          "call": 100
+        },
+        "77": {
+          "threebet": 3,
+          "call": 97
+        },
+        "76s": {
+          "threebet": 17,
+          "call": 83
+        },
+        "75s": {
+          "threebet": 6,
+          "call": 94
+        },
+        "66": {
+          "threebet": 7,
+          "call": 93
+        },
+        "65s": {
+          "call": 100
+        },
+        "64s": {
+          "call": 100
+        },
+        "A5o": {
+          "threebet": 10,
+          "fold": 90
+        },
+        "55": {
+          "call": 100
+        },
+        "54s": {
+          "call": 100
+        },
+        "53s": {
+          "threebet": 16,
+          "call": 81,
+          "fold": 3
+        },
+        "44": {
+          "call": 100
+        },
+        "43s": {
+          "threebet": 26,
+          "call": 64,
+          "fold": 10
+        },
+        "33": {
+          "call": 97,
+          "fold": 3
+        },
+        "32o": {
+          "call": 3,
+          "fold": 97
+        },
+        "22": {
+          "call": 100
+        }
+      }
     }
   ]
 }
