@@ -13,7 +13,7 @@ const state = {
 const els = {
   headerStats: document.getElementById("header-stats"),
   chartCount: document.getElementById("chart-count"),
-  chartList: document.getElementById("chart-list"),
+  chartSelect: document.getElementById("chart-select"),
   emptyState: document.getElementById("empty-state"),
   chartView: document.getElementById("chart-view"),
   chartTitle: document.getElementById("chart-title"),
@@ -98,37 +98,33 @@ function getDominantAction(freqs) {
   return bestAction;
 }
 
-function renderChartList() {
+function renderChartSelector() {
   els.chartCount.textContent = String(state.filteredCharts.length);
   els.headerStats.textContent = `${state.charts.length} chart${state.charts.length === 1 ? "" : "s"} loaded`;
-  els.chartList.innerHTML = "";
+  els.chartSelect.innerHTML = "";
 
+  const groups = new Map();
   for (const chart of state.filteredCharts) {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `chart-item${chart.id === state.activeChartId ? " active" : ""}`;
-    btn.addEventListener("click", () => {
-      state.activeChartId = chart.id;
-      state.selectedHand = null;
-      renderChartList();
-      renderActiveChart();
-    });
-
-    const title = document.createElement("div");
-    title.className = "chart-item-title";
-    title.textContent = chart.title;
-
-    const meta = document.createElement("div");
-    meta.className = "chart-item-meta";
-    const parts = [chart.format, chart.stack, chart.spot, chart.heroPosition].filter(Boolean);
-    if (chart.villainPosition) parts.push(`vs ${chart.villainPosition}`);
-    meta.textContent = parts.join(" · ");
-
-    btn.append(title, meta);
-    li.appendChild(btn);
-    els.chartList.appendChild(li);
+    const groupName = chart.spot || "Other";
+    if (!groups.has(groupName)) {
+      groups.set(groupName, []);
+    }
+    groups.get(groupName).push(chart);
   }
+
+  for (const [groupName, charts] of groups) {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = groupName;
+    for (const chart of charts) {
+      const opt = document.createElement("option");
+      opt.value = chart.id;
+      opt.textContent = chart.title;
+      optgroup.appendChild(opt);
+    }
+    els.chartSelect.appendChild(optgroup);
+  }
+
+  els.chartSelect.value = state.activeChartId || "";
 }
 
 function renderHandInspector(info, freqs) {
@@ -325,7 +321,7 @@ async function init() {
     state.charts = data.charts || [];
     state.filteredCharts = state.charts;
     state.activeChartId = state.filteredCharts[0]?.id || null;
-    renderChartList();
+    renderChartSelector();
     renderActiveChart();
   } catch (err) {
     els.emptyState.classList.remove("hidden");
@@ -336,6 +332,12 @@ async function init() {
     console.error("Failed to load charts.json:", err);
   }
 }
+
+els.chartSelect.addEventListener("change", () => {
+  state.activeChartId = els.chartSelect.value || null;
+  state.selectedHand = null;
+  renderActiveChart();
+});
 
 els.modeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {

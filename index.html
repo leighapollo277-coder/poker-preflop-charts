@@ -18,69 +18,67 @@
     <div id="header-stats" class="header-stats"></div>
   </header>
 
-  <div class="app-layout">
-    <aside class="sidebar">
-      <div class="chart-list-header">
-        <span>Charts</span>
+  <main class="viewer">
+    <div class="chart-selector-bar">
+      <div class="chart-selector-label">
+        <label for="chart-select">Chart</label>
         <span id="chart-count" class="badge">0</span>
       </div>
-      <ul id="chart-list" class="chart-list"></ul>
-    </aside>
+      <select id="chart-select" class="chart-select" aria-label="Select preflop chart"></select>
+    </div>
 
-    <main class="viewer">
-      <div id="empty-state" class="empty-state hidden">
-        <h2>No matching charts</h2>
-        <p>Adjust your filters or send a preflop chart photo in chat to add one.</p>
+    <div id="empty-state" class="empty-state hidden">
+      <h2>No charts loaded</h2>
+      <p>Send a preflop chart photo in chat to add one.</p>
+    </div>
+
+    <section id="chart-view" class="chart-view hidden">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title-row">
+            <h2 id="chart-title"></h2>
+            <span id="sample-badge" class="badge badge-sample hidden">Sample</span>
+          </div>
+          <div id="chart-badges" class="chart-badges"></div>
+        </div>
+        <div class="chart-actions">
+          <div class="mode-toggle" role="group" aria-label="Display mode">
+            <button type="button" class="mode-btn active" data-mode="simplified">Simplified</button>
+            <button type="button" class="mode-btn" data-mode="mixed">GTO Mixed</button>
+          </div>
+          <button id="view-photo-btn" class="btn-primary hidden" type="button">
+            View Original Photo
+          </button>
+        </div>
       </div>
 
-      <section id="chart-view" class="chart-view hidden">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title-row">
-              <h2 id="chart-title"></h2>
-              <span id="sample-badge" class="badge badge-sample hidden">Sample</span>
-            </div>
-            <div id="chart-badges" class="chart-badges"></div>
-          </div>
-          <div class="chart-actions">
-            <div class="mode-toggle" role="group" aria-label="Display mode">
-              <button type="button" class="mode-btn active" data-mode="simplified">Simplified</button>
-              <button type="button" class="mode-btn" data-mode="mixed">GTO Mixed</button>
-            </div>
-            <button id="view-photo-btn" class="btn-primary hidden" type="button">
-              View Original Photo
-            </button>
-          </div>
+      <div class="matrix-and-details">
+        <div class="matrix-wrapper">
+          <div id="hand-matrix" class="hand-matrix" role="grid" aria-label="13x13 Preflop Hand Matrix"></div>
         </div>
 
-        <div class="matrix-and-details">
-          <div class="matrix-wrapper">
-            <div id="hand-matrix" class="hand-matrix" role="grid" aria-label="13x13 Preflop Hand Matrix"></div>
+        <div class="details-panel">
+          <div class="panel-card">
+            <h3>Range Breakdown</h3>
+            <p class="panel-subtext">1,326 total combos</p>
+            <div id="action-legend" class="action-legend"></div>
           </div>
 
-          <div class="details-panel">
-            <div class="panel-card">
-              <h3>Range Breakdown</h3>
-              <p class="panel-subtext">1,326 total combos</p>
-              <div id="action-legend" class="action-legend"></div>
+          <div class="panel-card">
+            <h3>Hand Inspector</h3>
+            <div id="hand-inspector" class="hand-inspector">
+              <p class="muted">Hover or click any cell in the matrix to inspect frequencies and combos.</p>
             </div>
+          </div>
 
-            <div class="panel-card">
-              <h3>Hand Inspector</h3>
-              <div id="hand-inspector" class="hand-inspector">
-                <p class="muted">Hover or click any cell in the matrix to inspect frequencies and combos.</p>
-              </div>
-            </div>
-
-            <div id="notes-card" class="panel-card hidden">
-              <h3>Notes</h3>
-              <p id="chart-notes" class="chart-notes"></p>
-            </div>
+          <div id="notes-card" class="panel-card hidden">
+            <h3>Notes</h3>
+            <p id="chart-notes" class="chart-notes"></p>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <div id="photo-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-backdrop" id="modal-backdrop"></div>
