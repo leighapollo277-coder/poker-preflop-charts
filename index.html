@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poker Preflop Charts</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="app-header">
@@ -24,7 +24,10 @@
         <span>Charts</span>
         <span id="chart-count" class="badge">0</span>
       </div>
-      <div id="chart-strip" class="chart-strip" role="tablist" aria-label="Select preflop chart"></div>
+      <div class="wheel-wrapper">
+        <div class="wheel-highlight" aria-hidden="true"></div>
+        <div id="chart-wheel" class="chart-wheel" role="listbox" aria-label="Select preflop chart"></div>
+      </div>
     </div>
 
     <div id="empty-state" class="empty-state hidden">
@@ -93,6 +96,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

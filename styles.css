@@ -100,45 +100,92 @@ body {
   color: var(--text-muted);
 }
 
-.chart-strip {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+.wheel-wrapper {
+  position: relative;
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 0.15rem 0;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 
-.chart-strip::-webkit-scrollbar {
+.wheel-wrapper::before,
+.wheel-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wheel-wrapper::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0));
+}
+
+.wheel-wrapper::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0));
+}
+
+.wheel-highlight {
+  position: absolute;
+  top: 40px;
+  left: 4px;
+  right: 4px;
+  height: 40px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border-top: 1px solid rgba(56, 189, 248, 0.45);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chart-wheel {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.chart-wheel::-webkit-scrollbar {
   display: none;
 }
 
-.chart-pill {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  min-height: 38px;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+.wheel-spacer {
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 0.75rem;
+  border: none;
+  background: transparent;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  font-size: 0.9rem;
+  font-weight: 500;
+  scroll-snap-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s, transform 0.12s;
 }
 
-.chart-pill:hover {
+.wheel-item.active {
   color: var(--text);
-  border-color: var(--accent);
-}
-
-.chart-pill.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.98rem;
 }
 
 button {

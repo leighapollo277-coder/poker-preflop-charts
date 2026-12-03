@@ -1,5 +1,6 @@
 const RANKS = ["A", "K", "Q", "J", "T", "9", "8", "7", "6", "5", "4", "3", "2"];
 const TOTAL_COMBOS = 1326;
+const WHEEL_ITEM_HEIGHT = 40;
 
 const state = {
   actions: {},
@@ -13,7 +14,7 @@ const state = {
 const els = {
   headerStats: document.getElementById("header-stats"),
   chartCount: document.getElementById("chart-count"),
-  chartStrip: document.getElementById("chart-strip"),
+  chartWheel: document.getElementById("chart-wheel"),
   emptyState: document.getElementById("empty-state"),
   chartView: document.getElementById("chart-view"),
   chartTitle: document.getElementById("chart-title"),
@@ -98,34 +99,55 @@ function getDominantAction(freqs) {
   return bestAction;
 }
 
+function updateWheelActiveClasses() {
+  if (!els.chartWheel) return;
+  const items = els.chartWheel.querySelectorAll(".wheel-item");
+  items.forEach((btn) => {
+    const isActive = btn.dataset.chartId === state.activeChartId;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+}
+
 function renderChartSelector() {
   els.chartCount.textContent = String(state.filteredCharts.length);
   els.headerStats.textContent = `${state.charts.length} chart${state.charts.length === 1 ? "" : "s"} loaded`;
-  if (!els.chartStrip) return;
-  els.chartStrip.innerHTML = "";
+  if (!els.chartWheel) return;
+  els.chartWheel.innerHTML = "";
 
-  for (const chart of state.filteredCharts) {
+  const topSpacer = document.createElement("div");
+  topSpacer.className = "wheel-spacer";
+  els.chartWheel.appendChild(topSpacer);
+
+  state.filteredCharts.forEach((chart, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `chart-pill${chart.id === state.activeChartId ? " active" : ""}`;
-    btn.setAttribute("role", "tab");
+    btn.className = `wheel-item${chart.id === state.activeChartId ? " active" : ""}`;
+    btn.dataset.chartId = chart.id;
+    btn.setAttribute("role", "option");
     btn.setAttribute("aria-selected", String(chart.id === state.activeChartId));
     btn.textContent = chart.title.replace(/\s*\([^)]*\)/, "");
     btn.title = chart.title;
 
     btn.addEventListener("click", () => {
-      state.activeChartId = chart.id;
-      state.selectedHand = null;
-      renderChartSelector();
-      renderActiveChart();
-      const activeBtn = els.chartStrip.querySelector(".chart-pill.active");
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
+      els.chartWheel.scrollTo({
+        top: idx * WHEEL_ITEM_HEIGHT,
+        behavior: "smooth",
+      });
     });
 
-    els.chartStrip.appendChild(btn);
-  }
+    els.chartWheel.appendChild(btn);
+  });
+
+  const bottomSpacer = document.createElement("div");
+  bottomSpacer.className = "wheel-spacer";
+  els.chartWheel.appendChild(bottomSpacer);
+
+  const activeIdx = Math.max(
+    0,
+    state.filteredCharts.findIndex((c) => c.id === state.activeChartId)
+  );
+  els.chartWheel.scrollTop = activeIdx * WHEEL_ITEM_HEIGHT;
 }
 
 function renderHandInspector(info, freqs) {
@@ -332,6 +354,31 @@ async function init() {
     `;
     console.error("Failed to load charts.json:", err);
   }
+}
+
+if (els.chartWheel) {
+  let wheelRaf = null;
+  els.chartWheel.addEventListener("scroll", () => {
+    if (wheelRaf) return;
+    wheelRaf = requestAnimationFrame(() => {
+      wheelRaf = null;
+      if (!state.filteredCharts.length) return;
+      const idx = Math.max(
+        0,
+        Math.min(
+          state.filteredCharts.length - 1,
+          Math.round(els.chartWheel.scrollTop / WHEEL_ITEM_HEIGHT)
+        )
+      );
+      const nextChart = state.filteredCharts[idx];
+      if (nextChart && nextChart.id !== state.activeChartId) {
+        state.activeChartId = nextChart.id;
+        state.selectedHand = null;
+        updateWheelActiveClasses();
+        renderActiveChart();
+      }
+    });
+  });
 }
 
 els.modeButtons.forEach((btn) => {
