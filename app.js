@@ -101,6 +101,7 @@ function getDominantAction(freqs) {
 function renderChartSelector() {
   els.chartCount.textContent = String(state.filteredCharts.length);
   els.headerStats.textContent = `${state.charts.length} chart${state.charts.length === 1 ? "" : "s"} loaded`;
+  if (!els.chartSelect) return;
   els.chartSelect.innerHTML = "";
 
   const groups = new Map();
@@ -314,7 +315,7 @@ function closePhotoModal() {
 
 async function init() {
   try {
-    const res = await fetch("data/charts.json");
+    const res = await fetch("data/charts.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     state.actions = data.actions || {};
@@ -327,17 +328,19 @@ async function init() {
     els.emptyState.classList.remove("hidden");
     els.emptyState.innerHTML = `
       <h2>Could not load charts</h2>
-      <p>Run a local web server from the project folder (e.g. <code>python3 -m http.server 8080</code>) and open <code>http://localhost:8080</code>.</p>
+      <p>${err.message}. Try hard-refreshing your browser or running a local server (<code>python3 -m http.server 8080</code>).</p>
     `;
     console.error("Failed to load charts.json:", err);
   }
 }
 
-els.chartSelect.addEventListener("change", () => {
-  state.activeChartId = els.chartSelect.value || null;
-  state.selectedHand = null;
-  renderActiveChart();
-});
+if (els.chartSelect) {
+  els.chartSelect.addEventListener("change", () => {
+    state.activeChartId = els.chartSelect.value || null;
+    state.selectedHand = null;
+    renderActiveChart();
+  });
+}
 
 els.modeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
