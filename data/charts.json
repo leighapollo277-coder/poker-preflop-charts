@@ -1,0 +1,1318 @@
+{
+  "actions": {
+    "raise": {
+      "label": "Raise / Open",
+      "color": "#ef4444"
+    },
+    "threebet": {
+      "label": "3-Bet",
+      "color": "#dc2626"
+    },
+    "fourbet": {
+      "label": "4-Bet / All-in",
+      "color": "#991b1b"
+    },
+    "call": {
+      "label": "Call",
+      "color": "#22c55e"
+    },
+    "fold": {
+      "label": "Fold",
+      "color": "#1e293b"
+    }
+  },
+  "charts": [
+    {
+      "id": "cash-100bb-utg-rfi",
+      "title": "UTG RFI (2.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "RFI",
+      "heroPosition": "UTG",
+      "villainPosition": null,
+      "sourceImage": "charts/raw/Cash_100bb_UTG_RFI_2.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 UTG Raise First In (2.5bb). GTO totals: Raise 17.5%, Fold 82.5%.",
+      "hands": {
+        "AA": {
+          "raise": 100
+        },
+        "AKs": {
+          "raise": 100
+        },
+        "AQs": {
+          "raise": 100
+        },
+        "AJs": {
+          "raise": 100
+        },
+        "ATs": {
+          "raise": 100
+        },
+        "A9s": {
+          "raise": 100
+        },
+        "A8s": {
+          "raise": 100
+        },
+        "A7s": {
+          "raise": 100
+        },
+        "A6s": {
+          "raise": 100
+        },
+        "A5s": {
+          "raise": 100
+        },
+        "A4s": {
+          "raise": 100
+        },
+        "A3s": {
+          "raise": 100
+        },
+        "A2s": {
+          "raise": 100
+        },
+        "AKo": {
+          "raise": 100
+        },
+        "KK": {
+          "raise": 100
+        },
+        "KQs": {
+          "raise": 100
+        },
+        "KJs": {
+          "raise": 100
+        },
+        "KTs": {
+          "raise": 100
+        },
+        "K9s": {
+          "raise": 100
+        },
+        "K8s": {
+          "raise": 100
+        },
+        "K7s": {
+          "raise": 100
+        },
+        "K6s": {
+          "raise": 73,
+          "fold": 27
+        },
+        "K5s": {
+          "raise": 100
+        },
+        "AQo": {
+          "raise": 100
+        },
+        "KQo": {
+          "raise": 100
+        },
+        "QQ": {
+          "raise": 100
+        },
+        "QJs": {
+          "raise": 100
+        },
+        "QTs": {
+          "raise": 100
+        },
+        "Q9s": {
+          "raise": 83,
+          "fold": 17
+        },
+        "AJo": {
+          "raise": 100
+        },
+        "KJo": {
+          "raise": 100
+        },
+        "QJo": {
+          "raise": 23,
+          "fold": 77
+        },
+        "JJ": {
+          "raise": 100
+        },
+        "JTs": {
+          "raise": 100
+        },
+        "ATo": {
+          "raise": 100
+        },
+        "KTo": {
+          "raise": 55,
+          "fold": 45
+        },
+        "TT": {
+          "raise": 100
+        },
+        "T9s": {
+          "raise": 7,
+          "fold": 93
+        },
+        "A9o": {
+          "raise": 10,
+          "fold": 90
+        },
+        "99": {
+          "raise": 100
+        },
+        "88": {
+          "raise": 100
+        },
+        "77": {
+          "raise": 75,
+          "fold": 25
+        },
+        "76s": {
+          "raise": 7,
+          "fold": 93
+        },
+        "66": {
+          "raise": 27,
+          "fold": 73
+        },
+        "65s": {
+          "raise": 21,
+          "fold": 79
+        },
+        "A5o": {
+          "raise": 20,
+          "fold": 80
+        },
+        "55": {
+          "raise": 18,
+          "fold": 82
+        },
+        "54s": {
+          "raise": 17,
+          "fold": 83
+        }
+      }
+    },
+    {
+      "id": "cash-100bb-hj-rfi",
+      "title": "HJ RFI (2.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "RFI",
+      "heroPosition": "HJ",
+      "villainPosition": null,
+      "sourceImage": "charts/raw/Cash_100bb_HJ_RFI_2.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 HJ Raise First In (2.5bb). GTO totals: Raise 21.7%, Fold 78.3%.",
+      "hands": {
+        "AA": {
+          "raise": 100
+        },
+        "AKs": {
+          "raise": 100
+        },
+        "AQs": {
+          "raise": 100
+        },
+        "AJs": {
+          "raise": 100
+        },
+        "ATs": {
+          "raise": 100
+        },
+        "A9s": {
+          "raise": 100
+        },
+        "A8s": {
+          "raise": 100
+        },
+        "A7s": {
+          "raise": 100
+        },
+        "A6s": {
+          "raise": 100
+        },
+        "A5s": {
+          "raise": 100
+        },
+        "A4s": {
+          "raise": 100
+        },
+        "A3s": {
+          "raise": 100
+        },
+        "A2s": {
+          "raise": 100
+        },
+        "AKo": {
+          "raise": 100
+        },
+        "KK": {
+          "raise": 100
+        },
+        "KQs": {
+          "raise": 100
+        },
+        "KJs": {
+          "raise": 100
+        },
+        "KTs": {
+          "raise": 100
+        },
+        "K9s": {
+          "raise": 100
+        },
+        "K8s": {
+          "raise": 100
+        },
+        "K7s": {
+          "raise": 100
+        },
+        "K6s": {
+          "raise": 100
+        },
+        "K5s": {
+          "raise": 100
+        },
+        "K4s": {
+          "raise": 100
+        },
+        "K3s": {
+          "raise": 11,
+          "fold": 89
+        },
+        "AQo": {
+          "raise": 100
+        },
+        "KQo": {
+          "raise": 100
+        },
+        "QQ": {
+          "raise": 100
+        },
+        "QJs": {
+          "raise": 100
+        },
+        "QTs": {
+          "raise": 100
+        },
+        "Q9s": {
+          "raise": 100
+        },
+        "Q8s": {
+          "raise": 66,
+          "fold": 34
+        },
+        "AJo": {
+          "raise": 100
+        },
+        "KJo": {
+          "raise": 100
+        },
+        "QJo": {
+          "raise": 100
+        },
+        "JJ": {
+          "raise": 100
+        },
+        "JTs": {
+          "raise": 100
+        },
+        "J9s": {
+          "raise": 46,
+          "fold": 54
+        },
+        "ATo": {
+          "raise": 100
+        },
+        "KTo": {
+          "raise": 100
+        },
+        "QTo": {
+          "raise": 34,
+          "fold": 66
+        },
+        "TT": {
+          "raise": 100
+        },
+        "T9s": {
+          "raise": 43,
+          "fold": 57
+        },
+        "A9o": {
+          "raise": 86,
+          "fold": 14
+        },
+        "99": {
+          "raise": 100
+        },
+        "A8o": {
+          "raise": 28,
+          "fold": 72
+        },
+        "88": {
+          "raise": 100
+        },
+        "77": {
+          "raise": 100
+        },
+        "76s": {
+          "raise": 10,
+          "fold": 90
+        },
+        "66": {
+          "raise": 100
+        },
+        "65s": {
+          "raise": 21,
+          "fold": 79
+        },
+        "A5o": {
+          "raise": 59,
+          "fold": 41
+        },
+        "55": {
+          "raise": 46,
+          "fold": 54
+        },
+        "54s": {
+          "raise": 17,
+          "fold": 83
+        },
+        "44": {
+          "raise": 7,
+          "fold": 93
+        }
+      }
+    },
+    {
+      "id": "cash-100bb-co-rfi",
+      "title": "CO RFI (2.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "RFI",
+      "heroPosition": "CO",
+      "villainPosition": null,
+      "sourceImage": "charts/raw/Cash_100bb_CO_RFI_2.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 CO Raise First In (2.5bb). GTO totals: Raise 27.9%, Fold 72.1%.",
+      "hands": {
+        "AA": {
+          "raise": 100
+        },
+        "AKs": {
+          "raise": 100
+        },
+        "AQs": {
+          "raise": 100
+        },
+        "AJs": {
+          "raise": 100
+        },
+        "ATs": {
+          "raise": 100
+        },
+        "A9s": {
+          "raise": 100
+        },
+        "A8s": {
+          "raise": 100
+        },
+        "A7s": {
+          "raise": 100
+        },
+        "A6s": {
+          "raise": 100
+        },
+        "A5s": {
+          "raise": 100
+        },
+        "A4s": {
+          "raise": 100
+        },
+        "A3s": {
+          "raise": 100
+        },
+        "A2s": {
+          "raise": 100
+        },
+        "AKo": {
+          "raise": 100
+        },
+        "KK": {
+          "raise": 100
+        },
+        "KQs": {
+          "raise": 100
+        },
+        "KJs": {
+          "raise": 100
+        },
+        "KTs": {
+          "raise": 100
+        },
+        "K9s": {
+          "raise": 100
+        },
+        "K8s": {
+          "raise": 100
+        },
+        "K7s": {
+          "raise": 100
+        },
+        "K6s": {
+          "raise": 100
+        },
+        "K5s": {
+          "raise": 100
+        },
+        "K4s": {
+          "raise": 100
+        },
+        "K3s": {
+          "raise": 100
+        },
+        "K2s": {
+          "raise": 45,
+          "fold": 55
+        },
+        "AQo": {
+          "raise": 100
+        },
+        "KQo": {
+          "raise": 100
+        },
+        "QQ": {
+          "raise": 100
+        },
+        "QJs": {
+          "raise": 100
+        },
+        "QTs": {
+          "raise": 100
+        },
+        "Q9s": {
+          "raise": 100
+        },
+        "Q8s": {
+          "raise": 100
+        },
+        "Q6s": {
+          "raise": 37,
+          "fold": 63
+        },
+        "AJo": {
+          "raise": 100
+        },
+        "KJo": {
+          "raise": 100
+        },
+        "QJo": {
+          "raise": 100
+        },
+        "JJ": {
+          "raise": 100
+        },
+        "JTs": {
+          "raise": 100
+        },
+        "J9s": {
+          "raise": 100
+        },
+        "J8s": {
+          "raise": 100
+        },
+        "J7s": {
+          "raise": 38,
+          "fold": 62
+        },
+        "ATo": {
+          "raise": 100
+        },
+        "KTo": {
+          "raise": 100
+        },
+        "QTo": {
+          "raise": 100
+        },
+        "JTo": {
+          "raise": 100
+        },
+        "TT": {
+          "raise": 100
+        },
+        "T9s": {
+          "raise": 100
+        },
+        "T8s": {
+          "raise": 48,
+          "fold": 52
+        },
+        "A9o": {
+          "raise": 100
+        },
+        "K9o": {
+          "raise": 50,
+          "fold": 50
+        },
+        "99": {
+          "raise": 100
+        },
+        "98s": {
+          "raise": 76,
+          "fold": 24
+        },
+        "A8o": {
+          "raise": 100
+        },
+        "88": {
+          "raise": 100
+        },
+        "A7o": {
+          "raise": 79,
+          "fold": 21
+        },
+        "77": {
+          "raise": 100
+        },
+        "76s": {
+          "raise": 13,
+          "fold": 87
+        },
+        "A6o": {
+          "raise": 7,
+          "fold": 93
+        },
+        "66": {
+          "raise": 100
+        },
+        "65s": {
+          "raise": 28,
+          "fold": 72
+        },
+        "A5o": {
+          "raise": 100
+        },
+        "55": {
+          "raise": 100
+        },
+        "54s": {
+          "raise": 24,
+          "fold": 76
+        },
+        "A4o": {
+          "raise": 7,
+          "fold": 93
+        },
+        "44": {
+          "raise": 59,
+          "fold": 41
+        },
+        "33": {
+          "raise": 17,
+          "fold": 83
+        }
+      }
+    },
+    {
+      "id": "cash-100bb-btn-rfi",
+      "title": "BTN RFI (2.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "RFI",
+      "heroPosition": "BTN",
+      "villainPosition": null,
+      "sourceImage": "charts/raw/Cash_100bb_BTN_RFI_2.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 BTN Raise First In (2.5bb). GTO totals: Raise 40.6%, Fold 59.4%.",
+      "hands": {
+        "AA": {
+          "raise": 100
+        },
+        "AKs": {
+          "raise": 100
+        },
+        "AQs": {
+          "raise": 100
+        },
+        "AJs": {
+          "raise": 100
+        },
+        "ATs": {
+          "raise": 100
+        },
+        "A9s": {
+          "raise": 100
+        },
+        "A8s": {
+          "raise": 100
+        },
+        "A7s": {
+          "raise": 100
+        },
+        "A6s": {
+          "raise": 100
+        },
+        "A5s": {
+          "raise": 100
+        },
+        "A4s": {
+          "raise": 100
+        },
+        "A3s": {
+          "raise": 100
+        },
+        "A2s": {
+          "raise": 100
+        },
+        "AKo": {
+          "raise": 100
+        },
+        "KK": {
+          "raise": 100
+        },
+        "KQs": {
+          "raise": 100
+        },
+        "KJs": {
+          "raise": 100
+        },
+        "KTs": {
+          "raise": 100
+        },
+        "K9s": {
+          "raise": 100
+        },
+        "K8s": {
+          "raise": 100
+        },
+        "K7s": {
+          "raise": 100
+        },
+        "K6s": {
+          "raise": 100
+        },
+        "K5s": {
+          "raise": 100
+        },
+        "K4s": {
+          "raise": 100
+        },
+        "K3s": {
+          "raise": 100
+        },
+        "K2s": {
+          "raise": 100
+        },
+        "AQo": {
+          "raise": 100
+        },
+        "KQo": {
+          "raise": 100
+        },
+        "QQ": {
+          "raise": 100
+        },
+        "QJs": {
+          "raise": 100
+        },
+        "QTs": {
+          "raise": 100
+        },
+        "Q9s": {
+          "raise": 100
+        },
+        "Q8s": {
+          "raise": 100
+        },
+        "Q7s": {
+          "raise": 100
+        },
+        "Q6s": {
+          "raise": 100
+        },
+        "Q5s": {
+          "raise": 100
+        },
+        "Q4s": {
+          "raise": 100
+        },
+        "Q3s": {
+          "raise": 87,
+          "fold": 13
+        },
+        "AJo": {
+          "raise": 100
+        },
+        "KJo": {
+          "raise": 100
+        },
+        "QJo": {
+          "raise": 100
+        },
+        "JJ": {
+          "raise": 100
+        },
+        "JTs": {
+          "raise": 100
+        },
+        "J9s": {
+          "raise": 100
+        },
+        "J8s": {
+          "raise": 100
+        },
+        "J7s": {
+          "raise": 100
+        },
+        "J6s": {
+          "raise": 100
+        },
+        "J5s": {
+          "raise": 100
+        },
+        "ATo": {
+          "raise": 100
+        },
+        "KTo": {
+          "raise": 100
+        },
+        "QTo": {
+          "raise": 100
+        },
+        "JTo": {
+          "raise": 100
+        },
+        "TT": {
+          "raise": 100
+        },
+        "T9s": {
+          "raise": 100
+        },
+        "T8s": {
+          "raise": 100
+        },
+        "T7s": {
+          "raise": 100
+        },
+        "T6s": {
+          "raise": 100
+        },
+        "A9o": {
+          "raise": 100
+        },
+        "K9o": {
+          "raise": 100
+        },
+        "Q9o": {
+          "raise": 100
+        },
+        "J9o": {
+          "raise": 100
+        },
+        "T9o": {
+          "raise": 100
+        },
+        "99": {
+          "raise": 100
+        },
+        "98s": {
+          "raise": 100
+        },
+        "97s": {
+          "raise": 100
+        },
+        "A8o": {
+          "raise": 100
+        },
+        "K8o": {
+          "raise": 100
+        },
+        "T8o": {
+          "raise": 17,
+          "fold": 83
+        },
+        "88": {
+          "raise": 100
+        },
+        "87s": {
+          "raise": 100
+        },
+        "86s": {
+          "raise": 93,
+          "fold": 7
+        },
+        "A7o": {
+          "raise": 100
+        },
+        "K7o": {
+          "raise": 20,
+          "fold": 80
+        },
+        "77": {
+          "raise": 100
+        },
+        "76s": {
+          "raise": 100
+        },
+        "75s": {
+          "raise": 7,
+          "fold": 93
+        },
+        "A6o": {
+          "raise": 100
+        },
+        "66": {
+          "raise": 100
+        },
+        "65s": {
+          "raise": 100
+        },
+        "A5o": {
+          "raise": 100
+        },
+        "55": {
+          "raise": 100
+        },
+        "54s": {
+          "raise": 66,
+          "fold": 34
+        },
+        "A4o": {
+          "raise": 100
+        },
+        "44": {
+          "raise": 100
+        },
+        "A3o": {
+          "raise": 100
+        },
+        "33": {
+          "raise": 100
+        },
+        "A2o": {
+          "raise": 7,
+          "fold": 93
+        },
+        "22": {
+          "raise": 31,
+          "fold": 69
+        }
+      }
+    },
+    {
+      "id": "cash-100bb-sb-rfi",
+      "title": "SB RFI (3.5bb)",
+      "format": "Cash",
+      "stack": "100bb",
+      "spot": "RFI",
+      "heroPosition": "SB",
+      "villainPosition": null,
+      "sourceImage": "charts/raw/Cash_100bb_SB_RFI_3.5bb.jpg",
+      "notes": "GTO Wizard Cash 100bb \u2014 SB Raise First In (3.5bb) / Limp. GTO totals: Raise 34.4%, Call 13.7%, Fold 51.9%.",
+      "hands": {
+        "AA": {
+          "raise": 100
+        },
+        "AKs": {
+          "raise": 100
+        },
+        "AQs": {
+          "raise": 100
+        },
+        "AJs": {
+          "raise": 100
+        },
+        "ATs": {
+          "raise": 100
+        },
+        "A9s": {
+          "raise": 70,
+          "call": 30
+        },
+        "A8s": {
+          "raise": 48,
+          "call": 52
+        },
+        "A7s": {
+          "raise": 30,
+          "call": 70
+        },
+        "A6s": {
+          "raise": 37,
+          "call": 63
+        },
+        "A5s": {
+          "raise": 57,
+          "call": 43
+        },
+        "A4s": {
+          "raise": 30,
+          "call": 70
+        },
+        "A3s": {
+          "raise": 39,
+          "call": 61
+        },
+        "A2s": {
+          "raise": 63,
+          "call": 37
+        },
+        "AKo": {
+          "raise": 93,
+          "call": 7
+        },
+        "KK": {
+          "raise": 97,
+          "call": 3
+        },
+        "KQs": {
+          "raise": 97,
+          "call": 3
+        },
+        "KJs": {
+          "raise": 100
+        },
+        "KTs": {
+          "raise": 60,
+          "call": 40
+        },
+        "K9s": {
+          "raise": 27,
+          "call": 73
+        },
+        "K8s": {
+          "raise": 32,
+          "call": 68
+        },
+        "K7s": {
+          "raise": 63,
+          "call": 37
+        },
+        "K6s": {
+          "raise": 90,
+          "call": 10
+        },
+        "K5s": {
+          "raise": 90,
+          "call": 10
+        },
+        "K4s": {
+          "raise": 100
+        },
+        "K3s": {
+          "raise": 100
+        },
+        "K2s": {
+          "raise": 100
+        },
+        "AQo": {
+          "raise": 90,
+          "call": 10
+        },
+        "KQo": {
+          "raise": 71,
+          "call": 29
+        },
+        "QQ": {
+          "raise": 97,
+          "call": 3
+        },
+        "QJs": {
+          "raise": 65,
+          "call": 35
+        },
+        "QTs": {
+          "raise": 33,
+          "call": 67
+        },
+        "Q9s": {
+          "raise": 27,
+          "call": 73
+        },
+        "Q8s": {
+          "raise": 71,
+          "call": 29
+        },
+        "Q7s": {
+          "raise": 100
+        },
+        "Q6s": {
+          "raise": 100
+        },
+        "Q5s": {
+          "raise": 100
+        },
+        "Q4s": {
+          "raise": 100
+        },
+        "Q3s": {
+          "raise": 100
+        },
+        "Q2s": {
+          "raise": 73,
+          "call": 27
+        },
+        "AJo": {
+          "raise": 83,
+          "call": 17
+        },
+        "KJo": {
+          "raise": 58,
+          "call": 42
+        },
+        "QJo": {
+          "raise": 73,
+          "call": 27
+        },
+        "JJ": {
+          "raise": 84,
+          "call": 16
+        },
+        "JTs": {
+          "raise": 43,
+          "call": 57
+        },
+        "J9s": {
+          "raise": 20,
+          "call": 80
+        },
+        "J8s": {
+          "raise": 81,
+          "call": 19
+        },
+        "J7s": {
+          "raise": 100
+        },
+        "J6s": {
+          "raise": 60,
+          "call": 40
+        },
+        "J5s": {
+          "raise": 53,
+          "call": 47
+        },
+        "J4s": {
+          "raise": 70,
+          "call": 30
+        },
+        "J3s": {
+          "raise": 23,
+          "call": 38,
+          "fold": 39
+        },
+        "ATo": {
+          "raise": 73,
+          "call": 27
+        },
+        "KTo": {
+          "raise": 81,
+          "call": 19
+        },
+        "QTo": {
+          "raise": 90,
+          "call": 10
+        },
+        "JTo": {
+          "raise": 87,
+          "call": 13
+        },
+        "TT": {
+          "raise": 90,
+          "call": 10
+        },
+        "T9s": {
+          "raise": 40,
+          "call": 60
+        },
+        "T8s": {
+          "raise": 55,
+          "call": 45
+        },
+        "T7s": {
+          "raise": 100
+        },
+        "T6s": {
+          "raise": 63,
+          "call": 37
+        },
+        "T5s": {
+          "call": 100
+        },
+        "T4s": {
+          "call": 7,
+          "fold": 93
+        },
+        "A9o": {
+          "raise": 100
+        },
+        "K9o": {
+          "raise": 94,
+          "call": 6
+        },
+        "Q9o": {
+          "raise": 70,
+          "call": 30
+        },
+        "J9o": {
+          "raise": 67,
+          "call": 33
+        },
+        "T9o": {
+          "raise": 77,
+          "call": 23
+        },
+        "99": {
+          "raise": 60,
+          "call": 40
+        },
+        "98s": {
+          "raise": 68,
+          "call": 32
+        },
+        "97s": {
+          "raise": 100
+        },
+        "96s": {
+          "raise": 100
+        },
+        "95s": {
+          "raise": 6,
+          "call": 68,
+          "fold": 26
+        },
+        "A8o": {
+          "raise": 100
+        },
+        "K8o": {
+          "raise": 55,
+          "call": 45
+        },
+        "Q8o": {
+          "call": 53,
+          "fold": 47
+        },
+        "J8o": {
+          "call": 23,
+          "fold": 77
+        },
+        "T8o": {
+          "raise": 27,
+          "call": 43,
+          "fold": 30
+        },
+        "98o": {
+          "raise": 60,
+          "call": 40
+        },
+        "88": {
+          "raise": 48,
+          "call": 52
+        },
+        "87s": {
+          "raise": 77,
+          "call": 23
+        },
+        "86s": {
+          "raise": 100
+        },
+        "85s": {
+          "raise": 74,
+          "call": 26
+        },
+        "A7o": {
+          "raise": 100
+        },
+        "K7o": {
+          "raise": 35,
+          "call": 65
+        },
+        "87o": {
+          "call": 16,
+          "fold": 84
+        },
+        "77": {
+          "raise": 37,
+          "call": 63
+        },
+        "76s": {
+          "raise": 77,
+          "call": 23
+        },
+        "75s": {
+          "raise": 87,
+          "call": 13
+        },
+        "74s": {
+          "call": 73,
+          "fold": 27
+        },
+        "A6o": {
+          "raise": 90,
+          "call": 10
+        },
+        "K6o": {
+          "call": 19,
+          "fold": 81
+        },
+        "76o": {
+          "call": 3,
+          "fold": 97
+        },
+        "66": {
+          "raise": 50,
+          "call": 50
+        },
+        "65s": {
+          "raise": 80,
+          "call": 20
+        },
+        "64s": {
+          "raise": 53,
+          "call": 47
+        },
+        "A5o": {
+          "raise": 100
+        },
+        "55": {
+          "raise": 48,
+          "call": 52
+        },
+        "54s": {
+          "raise": 83,
+          "call": 17
+        },
+        "53s": {
+          "raise": 45,
+          "call": 52,
+          "fold": 3
+        },
+        "A4o": {
+          "raise": 87,
+          "call": 13
+        },
+        "44": {
+          "raise": 63,
+          "call": 37
+        },
+        "A3o": {
+          "raise": 80,
+          "call": 20
+        },
+        "33": {
+          "raise": 81,
+          "call": 16,
+          "fold": 3
+        },
+        "A2o": {
+          "raise": 47,
+          "call": 53
+        },
+        "32o": {
+          "raise": 3,
+          "fold": 97
+        },
+        "22": {
+          "raise": 90,
+          "call": 10
+        }
+      }
+    }
+  ]
+}
